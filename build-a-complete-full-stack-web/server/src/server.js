@@ -1,0 +1,2 @@
+import 'dotenv/config'; import app from './app.js'; import connectDB from './config/db.js'; import { flagOldItems } from './utils/autoFlag.js';
+const port = process.env.PORT || 5000; await connectDB(); await flagOldItems(); setInterval(() => flagOldItems().catch(err => console.error('Auto-flag failed:', err)), 24 * 60 * 60 * 1000); app.listen(port, () => console.log(`CampusFind API running at http://localhost:${port}`));

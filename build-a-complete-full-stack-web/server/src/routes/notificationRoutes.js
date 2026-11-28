@@ -1,0 +1,1 @@
+import { Router } from 'express'; import { protect } from '../middleware/auth.js'; import { listNotifications, readNotification, readAll } from '../controllers/notificationController.js'; const router = Router(); router.use(protect); router.get('/', listNotifications); router.patch('/read-all', readAll); router.patch('/:id/read', readNotification); export default router;

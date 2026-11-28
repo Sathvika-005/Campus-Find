@@ -1,0 +1,5 @@
+import { createContext, useContext, useEffect, useState } from 'react'; import { api } from '../api';
+const AuthContext = createContext(null); export const useAuth = () => useContext(AuthContext);
+export function AuthProvider({ children }) { const [user, setUser] = useState(null); const [ready, setReady] = useState(false); useEffect(() => { if (localStorage.getItem('campusfind_token')) api.get('/auth/me').then(r => setUser(r.data.user)).catch(() => localStorage.removeItem('campusfind_token')).finally(() => setReady(true)); else setReady(true); }, []);
+  const login = async (data) => { const r = await api.post('/auth/login', data); localStorage.setItem('campusfind_token', r.data.token); setUser(r.data.user); return r.data.user; }; const register = async (data) => { const r = await api.post('/auth/register', data); localStorage.setItem('campusfind_token', r.data.token); setUser(r.data.user); return r.data.user; }; const logout = () => { localStorage.removeItem('campusfind_token'); setUser(null); };
+  return <AuthContext.Provider value={{ user, ready, login, register, logout }}>{children}</AuthContext.Provider>; }
