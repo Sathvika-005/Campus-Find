@@ -1,0 +1,25 @@
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import mongoose from 'mongoose';
+import connectDB from './config/db.js';
+import User from './models/User.js';
+
+const domain = (process.env.COLLEGE_EMAIL_DOMAIN || 'cmrit.ac.in').toLowerCase().replace(/^@/, '');
+const email = `admin@${domain}`;
+const password = process.env.CAMPUSFIND_ADMIN_PASSWORD;
+if (!password || password.length < 8) throw new Error('Set CAMPUSFIND_ADMIN_PASSWORD (at least 8 characters) before running admin setup.');
+
+try {
+  await connectDB();
+  let admin = await User.findOne({ email }) || await User.findOne({ role: 'admin' });
+  if (!admin) admin = new User({ name: 'Campus Security', email, usn: 'CFADMIN001' });
+  admin.name ||= 'Campus Security';
+  admin.email = email;
+  admin.role = 'admin';
+  admin.active = true;
+  admin.password = await bcrypt.hash(password, 12);
+  await admin.save();
+  console.log(`Admin access is ready for ${email}.`);
+} finally {
+  await mongoose.disconnect();
+}

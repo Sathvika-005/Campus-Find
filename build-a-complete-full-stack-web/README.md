@@ -57,11 +57,21 @@ Requirements: Node.js 20+, npm, and MongoDB 6+ (local or hosted).
 
 4. Create demo data:
 
+   Set `CAMPUSFIND_ADMIN_PASSWORD` in your local environment before running the seed command; the admin password is never stored in the repository.
+
    ```bash
    npm run seed
    ```
 
-   Demo accounts (all use `Campus123!`): `admin@cmrit.ac.in` (admin), `maya@cmrit.ac.in`, and `arjun@cmrit.ac.in`. Seed data clears the CampusFind collections first. Seed account addresses use `COLLEGE_EMAIL_DOMAIN` from `server/.env`.
+   Seed data clears the CampusFind collections first. Demo student accounts `maya@cmrit.ac.in` and `arjun@cmrit.ac.in` use `Campus123!` (replace the domain with your configured college domain).
+
+   Set up or reset the single demo admin account without deleting listings or student accounts:
+
+   ```bash
+   npm run setup-admin --prefix server
+   ```
+
+   Before running the command, set `CAMPUSFIND_ADMIN_PASSWORD` in your local environment to the password you want for the admin account. The login email is `admin@cmrit.ac.in` (replace the domain with `COLLEGE_EMAIL_DOMAIN`). Keep the password out of GitHub. Students and admins use the same login page; everyone lands on Lost & Found, and admins also see the Admin link.
 
 5. Start the API and Vite client together:
 
@@ -144,6 +154,7 @@ All endpoints are prefixed with `/api`. Protected endpoints use `Authorization: 
 | `/notifications/read-all` | PATCH | Student/admin | Mark all notifications read |
 | `/notifications/:id/read` | PATCH | Student/admin | Mark one notification read |
 | `/admin/stats` | GET | Admin | Item, return, pending claim, user, unclaimed counts |
+| `/admin/items` | GET | Admin | List all items for the admin dashboard |
 | `/admin/users` | GET | Admin | List accounts |
 | `/admin/users/:id/active` | PATCH | Admin | Activate/deactivate account (`{ "active": false }`) |
 | `/admin/items/:id` | DELETE | Admin | Delete item and associated claims |
