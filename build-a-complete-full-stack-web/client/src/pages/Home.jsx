@@ -1,2 +1,29 @@
-import { Link } from 'react-router-dom'; import { ArrowRight, Search, ShieldCheck, MapPin, Sparkles, PackageCheck } from 'lucide-react'; import { useEffect, useState } from 'react'; import { api } from '../api'; import ItemCard from '../components/ItemCard';
-export default function Home(){const [items,setItems]=useState([]);useEffect(()=>{api.get('/items?limit=3').then(r=>setItems(r.data.items)).catch(()=>{})},[]);return <><section className="hero"><div className="container hero-grid"><div className="hero-copy"><div className="eyebrow"><span className="pulse"/> THE CAMPUS LOST & FOUND</div><h1>Lost something?<br/><em>Found your place.</em></h1><p className="hero-lede">Your campus has a better way to reconnect with the things that matter. One community, every lost item, a happier ending.</p><div className="hero-actions"><Link to="/browse" className="button button-dark">Find an item <ArrowRight size={17}/></Link><Link to="/post" className="button button-white">Post an item <span>↗</span></Link></div><div className="hero-proof"><div className="proof-avatars"><i>M</i><i>A</i><i>R</i><b>+</b></div><span><strong>For our campus, by our campus.</strong><br/>Every find brings us a little closer.</span></div></div><div className="hero-art"><div className="art-sun"/><div className="art-note"><span className="art-note-icon">✳</span><span>FOUND NEAR THE<br/><strong>LIBRARY</strong></span><b>↗</b></div><div className="art-card"><div className="art-card-top"><span>RECENTLY FOUND</span><span className="live-dot"/></div><div className="earbuds">◉</div><h3>Someone's next<br/>favorite playlist.</h3><p>Black wireless earbuds</p><Link to="/browse">Take a look <ArrowRight size={14}/></Link></div><div className="art-stamp">LOST<br/><b>↘</b><br/>FOUND</div><div className="art-flower">✿</div></div></div></section><section className="stats-strip"><div className="container stats-row"><div><span className="stat-number">01</span><span>One campus<br/>community</span></div><div><span className="stat-number">03</span><span>Easy steps to<br/>get it back</span></div><div><span className="stat-number">100%</span><span>Verified college<br/>students</span></div><div className="trust-note"><ShieldCheck size={18}/><span>High-value items get<br/>extra-safe handovers.</span></div></div></section><section className="section container"><div className="section-head"><div><div className="eyebrow">THE LATEST FINDS</div><h2>Hoping this looks familiar.</h2></div><Link to="/browse" className="text-link">See all items <ArrowRight size={15}/></Link></div><div className="item-grid">{items.map(i=><ItemCard item={i} key={i._id}/>)}{!items.length&&<div className="empty-card"><Sparkles/><h3>Your first find starts here.</h3><p>Items posted by the campus community will show up right here.</p><Link to="/post" className="text-link">Post the first item <ArrowRight size={15}/></Link></div>}</div></section><section className="how-section"><div className="container how-inner"><div><div className="eyebrow">THOUGHTFUL BY DESIGN</div><h2>Simple for everyone.<br/><em>Careful where it counts.</em></h2><p>Because getting a water bottle back should be easy. Getting the right phone back should be verified.</p><Link to="/browse" className="button button-dark">Explore CampusFind <ArrowRight size={16}/></Link></div><div className="steps"><article><b>01</b><div><h3>Post or browse</h3><p>Share what you lost or found. Add the details that help someone recognize it.</p></div></article><article><b>02</b><div><h3>Make your claim</h3><p>Describe the item and answer a private question only the real owner can answer.</p></div></article><article><b>03</b><div><h3>Reconnect safely</h3><p>For valuable finds, campus security handles the handover after checking college ID.</p></div></article></div></div></section><section className="cta-band container"><div className="cta-icon"><PackageCheck/></div><div><h2>Found something on campus?</h2><p>A few details could make someone's day.</p></div><Link to="/post" className="button button-white">Post a found item <ArrowRight size={15}/></Link></section></>}
+import { Link } from 'react-router-dom';
+import { ArrowRight, PackagePlus, Search } from 'lucide-react';
+
+export default function Home() {
+  return <section className="container start-page">
+    <div className="start-heading">
+      <div className="eyebrow"><span className="pulse"/> CMRIT CAMPUS LOST & FOUND</div>
+      <h1>What do you need today?</h1>
+      <p>Choose an option to get started. Your campus community is here to help.</p>
+    </div>
+    <div className="start-options">
+      <Link to="/post?type=FOUND" className="start-option start-option-found">
+        <span className="start-option-icon"><PackagePlus size={27}/></span>
+        <span className="start-option-kicker">FOUND AN ITEM?</span>
+        <h2>Post it</h2>
+        <p>Share what you found so its owner can claim it safely.</p>
+        <span className="start-option-link">Post a found item <ArrowRight size={17}/></span>
+      </Link>
+      <Link to="/browse" className="start-option start-option-lost">
+        <span className="start-option-icon"><Search size={28}/></span>
+        <span className="start-option-kicker">LOST AN ITEM?</span>
+        <h2>Find it</h2>
+        <p>Search the campus listings and check the latest finds.</p>
+        <span className="start-option-link">Find my item <ArrowRight size={17}/></span>
+      </Link>
+    </div>
+    <p className="start-note">Only students and staff using <strong>@cmrit.ac.in</strong> can join CampusFind.</p>
+  </section>;
+}

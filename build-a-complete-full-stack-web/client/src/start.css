@@ -1,0 +1,27 @@
+.start-page{max-width:980px;padding-top:72px;padding-bottom:90px;min-height:calc(100vh - 170px)}
+.start-heading{text-align:center;margin:4px auto 32px}
+.start-heading .eyebrow{justify-content:center}
+.start-heading h1{font-family:Manrope,sans-serif;font-size:clamp(30px,4vw,43px);letter-spacing:-1.8px;margin:17px 0 9px}
+.start-heading p{font-size:14px;color:#758178;margin:0}
+.start-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.start-option{min-height:275px;padding:25px 27px;border:1px solid #e4ebe3;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,box-shadow .18s,border-color .18s}
+.start-option:hover{transform:translateY(-3px);box-shadow:0 14px 32px #214d4015;border-color:#bfd2c0}
+.start-option-found{background:linear-gradient(145deg,#f6f9f3,#edf5ec)}
+.start-option-lost{background:linear-gradient(145deg,#f3f8f5,#eaf3ef)}
+.start-option-icon{width:54px;height:54px;border-radius:15px;background:#dcebd9;color:#3b6a4d;display:grid;place-items:center;margin-bottom:21px}
+.start-option-lost .start-option-icon{background:#dcece7;color:#326c64}
+.start-option-kicker{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#78877c}
+.start-option h2{font:750 28px Manrope,sans-serif;letter-spacing:-.8px;margin:5px 0 5px;color:#20372a}
+.start-option p{max-width:330px;color:#718077;font-size:12px;line-height:1.6;margin:0 0 21px}
+.start-option-link{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;color:#316348}
+.start-note{text-align:center;font-size:11px;color:#879188;margin:22px 0 0}
+.start-note strong{color:#506e55}
+.results-heading{display:flex;align-items:center;justify-content:space-between;margin:24px 3px 12px}
+.results-heading h2{font:700 16px Manrope,sans-serif;margin:0;color:#273a2e}
+.results-heading span{font-size:10px;color:#849087}
+.dark .start-option{border-color:#34443a;background:#202c25}
+.dark .start-option-found,.dark .start-option-lost{background:linear-gradient(145deg,#202c25,#24372b)}
+.dark .start-option h2,.dark .results-heading h2{color:#e4ebe5}
+.dark .start-option p,.dark .start-heading p{color:#acb9ad}
+.dark .start-note{color:#a5b2a8}
+@media(max-width:640px){.start-page{padding-top:42px;padding-bottom:56px}.start-heading{margin-bottom:24px}.start-options{grid-template-columns:1fr;gap:12px}.start-option{min-height:230px;padding:20px}.start-option-icon{margin-bottom:15px}.start-heading p{font-size:12px;line-height:1.6}.results-heading{margin-top:19px}}

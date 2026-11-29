@@ -18,7 +18,7 @@ export function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const submit = async (e) => { e.preventDefault(); setError(''); setBusy(true); try { await login(form); nav(loc.state?.from?.pathname || '/dashboard'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); } };
+  const submit = async (e) => { e.preventDefault(); setError(''); setBusy(true); try { await login(form); nav(loc.state?.from?.pathname || '/'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); } };
   return <AuthShell title="Welcome back." sub="Good to have you back on campus."><form className="auth-form" onSubmit={submit}><label>College email<input required type="email" placeholder={domain ? `you@${domain}` : 'Your college email'} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label><label>Password<input required type="password" minLength="8" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} /></label>{error && <div className="alert">{error}</div>}<button className="button button-dark button-full" disabled={busy}>{busy ? 'Signing in…' : 'Log in'} <ArrowRight size={16} /></button></form><p className="auth-switch">New to CampusFind? <Link to="/register">Create an account</Link></p></AuthShell>;
 }
 
@@ -32,7 +32,7 @@ export function Register() {
   const submit = async (e) => {
     e.preventDefault(); setError('');
     if (domain && !form.email.trim().toLowerCase().endsWith(`@${domain}`)) { setError(`Registration is limited to college email addresses ending in @${domain}.`); return; }
-    setBusy(true); try { await register(form); nav('/dashboard'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); }
+    setBusy(true); try { await register(form); nav('/'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); }
   };
   const emailPlaceholder = domain ? `you@${domain}` : 'Your college email';
   return <AuthShell title="A better way back." sub="Join your campus community on CampusFind."><form className="auth-form" onSubmit={submit}><label>Full name<input required minLength="2" maxLength="80" placeholder="Your name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label><label>College email<input required type="email" placeholder={emailPlaceholder} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />{domain && <small className="college-email-hint">Only @{domain} college accounts can register.</small>}</label><label>USN / student ID<input required minLength="5" maxLength="20" placeholder="1MV23CS001" value={form.usn} onChange={e => setForm({ ...form, usn: e.target.value })} /></label><label>Password<input required type="password" minLength="8" placeholder="At least 8 characters" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} /></label>{error && <div className="alert">{error}</div>}<button className="button button-dark button-full" disabled={busy}>{busy ? 'Creating account…' : 'Create account'} <ArrowRight size={16} /></button></form><p className="auth-switch">Already part of CampusFind? <Link to="/login">Log in</Link></p></AuthShell>;
