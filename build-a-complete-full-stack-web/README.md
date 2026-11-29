@@ -61,7 +61,7 @@ Requirements: Node.js 20+, npm, and MongoDB 6+ (local or hosted).
    npm run seed
    ```
 
-   Demo accounts (all use `Campus123!`): `admin@college.edu` (admin), `maya@college.edu`, and `arjun@college.edu`. Seed data clears the CampusFind collections first. Change the demo domain in `server/src/seed.js` if needed to match your configured domain.
+   Demo accounts (all use `Campus123!`): `admin@cmrit.ac.in` (admin), `maya@cmrit.ac.in`, and `arjun@cmrit.ac.in`. Seed data clears the CampusFind collections first. Seed account addresses use `COLLEGE_EMAIL_DOMAIN` from `server/.env`.
 
 5. Start the API and Vite client together:
 
@@ -82,11 +82,11 @@ Or run them separately with `npm run dev --prefix server` and `npm run dev --pre
 | `JWT_SECRET` | JWT signing secret | required |
 | `JWT_EXPIRES_IN` | Token lifetime | `7d` |
 | `CLIENT_URL` | Allowed browser origin | `http://localhost:5173` |
-| `COLLEGE_EMAIL_DOMAIN` | Allowed registration email domain | `college.edu` |
+| `COLLEGE_EMAIL_DOMAIN` | Allowed registration email domain | `cmrit.ac.in` |
 | `DROPOFF_LOCATION` | High-value item location | `Campus Security Desk, Main Gate` |
 | `MAX_FAILED_CLAIMS` | Rejected attempts allowed per user/item | `3` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Optional email transport | unset (email disabled) |
-| `EMAIL_FROM` | Sender shown in email | `CampusFind <noreply@college.edu>` |
+| `EMAIL_FROM` | Sender shown in email | `CampusFind <noreply@cmrit.ac.in>` |
 
 Uploads are saved under `server/uploads` and served from `/uploads`. Use persistent storage or Cloudinary for production deployments. Configure TLS, backups, SMTP, and a production secret before deploying publicly.
 
