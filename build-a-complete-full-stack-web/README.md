@@ -93,6 +93,7 @@ Uploads are saved under `server/uploads` and served from `/uploads`. Use persist
 ## Features
 
 - College email and USN registration, JWT login, student/admin roles
+- Sign-in gate before browsing listings or using student features; registration shows the configured college email domain and validates it in both client and API
 - Lost/found listing forms with category, location, date, up to three images, and high-value flag
 - Private verification question/answer for found items; public item endpoints explicitly exclude both fields
 - Browse search, category/type/location/date/status filters, and pagination
@@ -123,6 +124,7 @@ All endpoints are prefixed with `/api`. Protected endpoints use `Authorization: 
 | Endpoint | Method | Auth | Description |
 |---|---|---|---|
 | `/health` | GET | Public | API health check |
+| `/config` | GET | Public | Return the configured college email domain for the registration form |
 | `/auth/register` | POST | Public | Register using college email, name, USN, password |
 | `/auth/login` | POST | Public | Return JWT and user |
 | `/auth/me` | GET | Student/admin | Current user profile |
