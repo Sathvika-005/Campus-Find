@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api, errorMessage } from '../api';
-import { ArrowRight, PackageSearch, ShieldCheck } from 'lucide-react';
+import { ArrowRight, GraduationCap, PackageSearch, ShieldCheck } from 'lucide-react';
 
 function useCollegeDomain() {
   const [domain, setDomain] = useState('');
@@ -14,11 +14,25 @@ export function Login() {
   const { login } = useAuth();
   const nav = useNavigate();
   const domain = useCollegeDomain();
+  const [role, setRole] = useState('student');
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const submit = async (e) => { e.preventDefault(); setError(''); setBusy(true); try { await login(form); nav('/browse'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); } };
-  return <AuthShell title="Welcome back." sub="Log in to see the campus lost and found board."><form className="auth-form" onSubmit={submit}><label>College email<input required type="email" placeholder={domain ? `you@${domain}` : 'Your college email'} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label><label>Password<input required type="password" minLength="8" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} /></label>{error && <div className="alert">{error}</div>}<button className="button button-dark button-full" disabled={busy}>{busy ? 'Signing in…' : 'Log in'} <ArrowRight size={16} /></button></form><p className="auth-switch">New to CampusFind? <Link to="/register">Create an account</Link></p><p className="auth-switch">Admins sign in here with their staff account.</p></AuthShell>;
+  const submit = async (e) => { e.preventDefault(); setError(''); setBusy(true); try { await login(form, role); nav(role === 'admin' ? '/admin' : '/browse'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); } };
+  const chooseRole = (nextRole) => { setRole(nextRole); setError(''); };
+  return <AuthShell title={role === 'admin' ? 'Admin login.' : 'Student login.'} sub={role === 'admin' ? 'Sign in with your campus staff account to manage CampusFind.' : 'Sign in to browse the campus lost and found board.'}>
+    <div className="auth-role-toggle" role="group" aria-label="Choose login type">
+      <button type="button" className={role === 'student' ? 'active' : ''} aria-pressed={role === 'student'} onClick={() => chooseRole('student')}><GraduationCap size={16} /> Student login</button>
+      <button type="button" className={role === 'admin' ? 'active' : ''} aria-pressed={role === 'admin'} onClick={() => chooseRole('admin')}><ShieldCheck size={16} /> Admin login</button>
+    </div>
+    <form className="auth-form" onSubmit={submit}>
+      <label>{role === 'admin' ? 'Admin email' : 'College email'}<input required type="email" placeholder={domain ? `you@${domain}` : 'Your college email'} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
+      <label>Password<input required type="password" minLength="8" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} /></label>
+      {error && <div className="alert">{error}</div>}
+      <button className="button button-dark button-full" disabled={busy}>{busy ? 'Signing in…' : role === 'admin' ? 'Log in as admin' : 'Log in as student'} <ArrowRight size={16} /></button>
+    </form>
+    {role === 'student' ? <p className="auth-switch">New to CampusFind? <Link to="/register">Create an account</Link></p> : <p className="auth-switch">Admin access is limited to the designated staff account.</p>}
+  </AuthShell>;
 }
 
 export function Register() {
