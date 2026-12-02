@@ -43,10 +43,13 @@ export default function Browse() {
   };
 
   return <div className="container page-wrap">
-    <div className="page-heading">
-      <div className="eyebrow">CMRIT CAMPUS COMMUNITY BOARD</div>
-      <h1>Lost an item? Find it.</h1>
-      <p>Search below, then scroll to see the latest lost and found listings.</p>
+    <div className="page-heading browse-heading">
+      <div className="browse-heading-copy">
+        <div className="eyebrow">CMRIT CAMPUS COMMUNITY BOARD</div>
+        <h1>Lost an item? Find it.</h1>
+        <p>Search below, then scroll to see the latest lost and found listings.</p>
+      </div>
+      <img className="browse-heading-art" src="/campusfind-box-illustration.png" alt="CampusFind box full of items waiting to be reunited with their owners" />
     </div>
 
     <form className="filter-bar" onSubmit={submit}>
