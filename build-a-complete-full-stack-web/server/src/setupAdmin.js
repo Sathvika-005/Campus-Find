@@ -19,7 +19,20 @@ try {
   admin.active = true;
   admin.password = await bcrypt.hash(password, 12);
   await admin.save();
+  const demoPassword = 'Campus123!';
+  const demoStudents = [
+    { name: 'Maya Sharma', email: `maya@${domain}`, usn: '1MV23CS001' },
+    { name: 'Arjun Rao', email: `arjun@${domain}`, usn: '1MV23CS002' },
+  ];
+  for (const student of demoStudents) {
+    const emailExists = await User.exists({ email: student.email });
+    const usnExists = await User.exists({ usn: student.usn });
+    if (!emailExists && !usnExists) {
+      await User.create({ ...student, password: await bcrypt.hash(demoPassword, 12), role: 'student' });
+    }
+  }
   console.log(`Admin access is ready for ${email}.`);
+  console.log('Demo student accounts are ready (maya and arjun) when their email and USN are unused.');
 } finally {
   await mongoose.disconnect();
 }
