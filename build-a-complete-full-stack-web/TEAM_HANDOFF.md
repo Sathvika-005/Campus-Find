@@ -16,6 +16,8 @@ The GitHub link gives access to the source code. If the repository is private, t
 
 CampusFind is a lost-and-found app for CMRIT. Students can register with their college email and USN, post lost or found items, browse and search listings, submit claims, and track posts and claims. Admins can review claims, manage listings and accounts, see audit activity, and confirm high-value handovers after checking college ID.
 
+The project also includes an AI layer: **AI Smart Match** ranks possible lost/found pairs using a built-in NLP engine (TF-IDF similarity, synonyms, category, colour, location and date signals), and **AI draft assist** turns rough notes into a listing draft. An optional OpenAI-compatible LLM can be enabled with `AI_API_KEY`; without a key the local NLP engine keeps the demo fully working offline. See `DEMO_GUIDE.md` for the demo script and viva talking points.
+
 The login page has separate Student and Admin choices. A student login opens the student dashboard with the two primary actions: “Found an item? Post it” and “Lost an item? Find it.” The Browse page contains search and filters above the listings. The newest reduced-opacity illustration is `client/public/campusfind-hero-background.png`, used as the full-width Browse hero background.
 
 ## Stack and code map
@@ -37,6 +39,7 @@ server/src/controllers/  auth, items, claims, notifications, admin behavior
 server/src/models/       User, Item, Claim, Notification, AuditLog
 server/src/routes/       REST endpoint definitions
 server/src/middleware/   authentication, uploads, error handling
+server/src/services/     AI matcher and optional LLM draft assistant
 server/src/seed.js       local demonstration data
 server/src/setupAdmin.js safely create/reset the configured admin without clearing listings
 ```
@@ -51,6 +54,7 @@ The following student accounts are created by the seed script for the configured
 |---|---|---|---|---|
 | Student | Maya Sharma | `1MV23CS001` | `maya@cmrit.ac.in` | `Campus123!` |
 | Student | Arjun Rao | `1MV23CS002` | `arjun@cmrit.ac.in` | `Campus123!` |
+| Student | Priya Nair | `1MV23CS003` | `priya@cmrit.ac.in` | `Campus123!` |
 | Admin | Campus Security | `ADMIN001` | `admin@cmrit.ac.in` | Set privately by the project owner |
 
 The student form asks for name, USN, email, and password; select **Student login**. For admin, select **Admin login** and use the configured admin email/password. The admin password is set through `CAMPUSFIND_ADMIN_PASSWORD`; it is not in GitHub and should be shared privately by the owner if needed. Never add it to this file, a prompt, or a commit.

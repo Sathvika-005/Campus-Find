@@ -1,14 +1,15 @@
 # CampusFind
 
-CampusFind is a full-stack lost-and-found app for one engineering college. Students can post lost and found items, discover possible matches, submit claims with private verification details, and track returns. Campus administrators can review claims, verify high-value handovers, manage accounts and listings, and inspect the audit trail.
+CampusFind is a full-stack lost-and-found app for one engineering college. Students can post lost and found items, discover possible matches with AI-assisted ranking, submit claims with private verification details, and track returns. Campus administrators can review claims, verify high-value handovers, manage accounts and listings, and inspect the audit trail.
 
-For a teammate-ready project overview, local setup, demo login details, and a Codex handoff prompt, see [TEAM_HANDOFF.md](TEAM_HANDOFF.md).
+For a teammate-ready project overview, local setup, demo login details, and a Codex handoff prompt, see [TEAM_HANDOFF.md](TEAM_HANDOFF.md). For the AI demo script and viva talking points, see [DEMO_GUIDE.md](DEMO_GUIDE.md).
 
 ## Stack
 
 - **Client:** React 18, Vite, Tailwind CSS, React Router, Axios, Lucide icons
 - **API:** Node.js, Express, MVC-style route/controller/model organization
 - **Database:** MongoDB and Mongoose
+- **AI:** built-in NLP matching engine plus an optional OpenAI-compatible LLM assistant
 - **Security:** JWT sessions, bcrypt password hashing, role checks, Helmet, CORS, rate limits, server-side validation, and private-field selection
 - **Uploads and email:** local Multer uploads; optional Nodemailer SMTP
 
@@ -27,6 +28,7 @@ campusfind/
 │   ├── src/controllers/      # Auth, item, claim, notification, admin logic
 │   ├── src/middleware/       # JWT, uploads, errors
 │   ├── src/models/           # User, Item, Claim, Notification, AuditLog
+│   ├── src/services/         # AI matcher and optional LLM draft assistant
 │   ├── src/routes/           # REST route definitions
 │   └── src/seed.js           # Demo data
 └── README.md
@@ -97,6 +99,10 @@ Or run them separately with `npm run dev --prefix server` and `npm run dev --pre
 | `COLLEGE_EMAIL_DOMAIN` | Allowed registration email domain | `cmrit.ac.in` |
 | `DROPOFF_LOCATION` | High-value item location | `Campus Security Desk, Main Gate` |
 | `MAX_FAILED_CLAIMS` | Rejected attempts allowed per user/item | `3` |
+| `AI_API_KEY` | Optional OpenAI-compatible AI key; leave blank for built-in NLP | unset (local NLP) |
+| `AI_BASE_URL` | AI provider base URL | `https://api.openai.com/v1` |
+| `AI_MODEL` | Optional LLM model name | `gpt-4o-mini` |
+| `AI_TIMEOUT_MS` | AI request timeout | `12000` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Optional email transport | unset (email disabled) |
 | `EMAIL_FROM` | Sender shown in email | `CampusFind <noreply@cmrit.ac.in>` |
 
@@ -109,6 +115,8 @@ Uploads are saved under `server/uploads` and served from `/uploads`. Use persist
 - Lost/found listing forms with category, location, date, up to three images, and high-value flag
 - Private verification question/answer for found items; public item endpoints explicitly exclude both fields
 - Browse search, category/type/location/date/status filters, and pagination
+- **AI Smart Match:** describe a lost or found item in plain English and get ranked matches with confidence scores and reasons
+- **AI draft assistant:** turn rough notes into a title, description, category, and verification question
 - Claims with item descriptions, private answers, optional image proof, answer comparison hint, manual approval/rejection, notes, and failed-attempt limit
 - Secure high-value drop-off instructions and admin-confirmed ID handover
 - Keyword/category match suggestions, in-app notifications, optional SMTP emails
@@ -118,6 +126,15 @@ Uploads are saved under `server/uploads` and served from `/uploads`. Use persist
 ## How verification works
 
 When a FOUND item is posted, its finder creates a question and expected answer. The API stores these on the Item document with Mongoose `select: false`, and public item listing/detail routes explicitly exclude the fields. The claim form fetches the question only for an authenticated claimant. On submission, the server compares the normalized answer and stores the comparison result as a reviewer hint; it never auto-approves from a match. The finder or an admin reviews the claimant's description, answer, and optional proof, then manually approves or rejects with an optional note. For a high-value item, an admin records the final handover only after checking the student's college ID.
+
+## How the AI works
+
+CampusFind has two AI features, both reached through the backend so the full flow is visible:
+
+1. **Smart matching (`POST /api/ai/match` or `GET /api/items/:id/ai-matches`).** The controller reads the query and every open opposite-type listing from MongoDB. `server/src/services/aiMatcher.js` normalises text, folds common synonyms (`earbuds` → `earphone`, `flask` → `bottle`), removes stop words, and scores candidates with TF-IDF weighted cosine similarity plus category, colour, location and date signals. The API returns the top matches with a confidence percentage and human-readable reasons.
+2. **Draft assistant (`POST /api/ai/draft`).** Rough notes are turned into a title, description, category and verification question. If `AI_API_KEY` is set, the server calls an OpenAI-compatible chat-completions endpoint; if the key is missing or the provider fails, the built-in local NLP fallback takes over. That keeps the demo reliable even without internet or paid credits.
+
+The frontend demonstrates this in two places: the **AI Smart Match** panel on Browse (frontend → API → MongoDB → AI ranking → ranked cards) and the **Generate with AI** panel on the Post page (frontend → API → AI draft → prefilled form). Item detail pages also show an **AI Match Report** with score bars and reasons.
 
 ## Database schema / ER description
 
@@ -144,8 +161,12 @@ All endpoints are prefixed with `/api`. Protected endpoints use `Authorization: 
 | `/items` | POST | Student/admin | Create LOST/FOUND item; multipart images |
 | `/items/mine` | GET | Student/admin | Current user's item posts |
 | `/items/:id` | GET | Public | Item detail (never includes private verification data) |
-| `/items/:id/suggestions` | GET | Public | Similar opposite-type items |
+| `/items/:id/ai-matches` | GET | Student/admin | AI-ranked opposite-type matches with confidence and reasons |
+| `/items/:id/suggestions` | GET | Public | Similar opposite-type items (AI-ranked, backward compatible) |
 | `/items/:id/return` | PATCH | Owner/admin | Mark item returned |
+| `/ai/status` | GET | Student/admin | Active AI engine/provider information |
+| `/ai/match` | POST | Student/admin | Natural-language smart match (`{ description, type }`) |
+| `/ai/draft` | POST | Student/admin | AI-assisted listing draft (`{ notes, type, category }`) |
 | `/claims` | GET | Student/admin | Claims made by the user and claims on their own posts; admin sees all |
 | `/claims/mine` | GET | Student/admin | Current user's claims |
 | `/claims/item/:itemId/question` | GET | Student/admin | Retrieve private found-item question for a potential claimant |
