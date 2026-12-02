@@ -49,7 +49,6 @@ export default function Browse() {
         <h1>Lost an item? Find it.</h1>
         <p>Search below, then scroll to see the latest lost and found listings.</p>
       </div>
-      <img className="browse-heading-art" src="/campusfind-box-illustration.png" alt="CampusFind box full of items waiting to be reunited with their owners" />
     </div>
 
     <form className="filter-bar" onSubmit={submit}>
