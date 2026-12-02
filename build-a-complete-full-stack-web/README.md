@@ -2,6 +2,8 @@
 
 CampusFind is a full-stack lost-and-found app for one engineering college. Students can post lost and found items, discover possible matches, submit claims with private verification details, and track returns. Campus administrators can review claims, verify high-value handovers, manage accounts and listings, and inspect the audit trail.
 
+For a teammate-ready project overview, local setup, demo login details, and a Codex handoff prompt, see [TEAM_HANDOFF.md](TEAM_HANDOFF.md).
+
 ## Stack
 
 - **Client:** React 18, Vite, Tailwind CSS, React Router, Axios, Lucide icons
@@ -44,10 +46,10 @@ Requirements: Node.js 20+, npm, and MongoDB 6+ (local or hosted).
 2. Configure the server:
 
    ```bash
-   cp server/.env.example server/.env
+   cp .env.example server/.env
    ```
 
-   Set `MONGO_URI`, a long random `JWT_SECRET`, your college email domain in `COLLEGE_EMAIL_DOMAIN` (without `@`), and the handover location in `DROPOFF_LOCATION`. SMTP variables are optional; in-app notifications still work without them. On PowerShell, copy the example with `Copy-Item server/.env.example server/.env`.
+   Set `MONGO_URI`, a long random `JWT_SECRET`, your college email domain in `COLLEGE_EMAIL_DOMAIN` (without `@`), and the handover location in `DROPOFF_LOCATION`. SMTP variables are optional; in-app notifications still work without them. On PowerShell, copy the example with `Copy-Item .env.example server/.env`.
 
 3. Configure the client (optional if using the default local API URL):
 
