@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api, errorMessage } from '../api';
-import { ArrowRight, GraduationCap, PackageSearch, ShieldCheck } from 'lucide-react';
+import { ArrowRight, GraduationCap, ShieldCheck } from 'lucide-react';
 
 function useCollegeDomain() {
   const [domain, setDomain] = useState('');
@@ -56,5 +56,5 @@ export function Register() {
 }
 
 function AuthShell({ title, sub, children }) {
-  return <div className="auth-page"><div className="auth-panel"><Link to="/" className="brand"><span className="brand-icon"><PackageSearch size={19} /></span>campus<span>find</span></Link><div className="auth-copy"><div className="eyebrow"><ShieldCheck size={14} /> FOR OUR CAMPUS ONLY</div><h1>{title}</h1><p>{sub}</p></div>{children}<div className="auth-foot">A safer little campus community <span>✳</span></div></div><div className="auth-aside"><div className="aside-shape">✿</div><div className="aside-quote">“Turns out it was right where we left it.”</div><p>Every item has a story.<br />Let's help it find its way home.</p></div></div>;
+  return <div className="auth-page"><div className="auth-panel"><Link to="/" className="brand"><span className="brand-icon brand-image"><img src="/campusfind-logo.png" alt="" aria-hidden="true"/></span>campus<span>find</span></Link><div className="auth-copy"><div className="eyebrow"><ShieldCheck size={14} /> FOR OUR CAMPUS ONLY</div><h1>{title}</h1><p>{sub}</p></div>{children}<div className="auth-foot">A safer little campus community <span>✳</span></div></div><div className="auth-aside"><div className="aside-shape">✿</div><div className="aside-quote">“Turns out it was right where we left it.”</div><p>Every item has a story.<br />Let's help it find its way home.</p></div></div>;
 }
