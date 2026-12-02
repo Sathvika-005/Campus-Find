@@ -30,6 +30,5 @@
 .browse-heading-copy{position:relative;z-index:1;width:min(66%,650px)}
 .browse-heading .eyebrow,.browse-heading.browse-heading h1,.browse-heading.browse-heading p{color:#fff;text-shadow:0 1px 4px #111a}
 .browse-heading.browse-heading h1{margin:11px 0 8px}
-.browse-heading.browse-heading p{margin:0;font-size:12px;line-height:1.6}
-.browse-heading-copy p{text-align:center;margin-inline:auto}
+.browse-heading.browse-heading p{margin:0 auto;font-size:12px;line-height:1.6;text-align:center}
 @media(max-width:640px){.browse-heading.browse-heading{min-height:190px;padding:22px 18px}.browse-heading-copy{width:100%}.browse-heading.browse-heading h1{font-size:27px;letter-spacing:-1.4px}.browse-heading.browse-heading p{max-width:330px;font-size:10px}}
