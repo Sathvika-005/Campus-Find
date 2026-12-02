@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { api, errorMessage } from '../api';
 import ItemCard from '../components/ItemCard';
@@ -7,8 +8,9 @@ const categories = ['Electronics', 'ID/Cards', 'Books', 'Accessories', 'Bags', '
 const emptyFilters = { search: '', category: '', type: '', location: '', from: '', to: '' };
 
 export default function Browse() {
+  const [searchParams] = useSearchParams();
   const [items, setItems] = useState([]);
-  const [filters, setFilters] = useState(emptyFilters);
+  const [filters, setFilters] = useState(() => ({ ...emptyFilters, type: searchParams.get('type') === 'FOUND' ? 'FOUND' : '' }));
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(true);
